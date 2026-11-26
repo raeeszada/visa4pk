@@ -18,7 +18,9 @@ export default function Track() {
     if (!a) { setMsg("No application found with this number on this device."); return; }
     setMsg(""); setApp(a);
   }
-  const idx = app ? flow.indexOf(app.status) : -1;
+  const idx = app && app.status !== "Rejected"
+  ? flow.indexOf(app.status)
+  : -1;
 
   return (
     <div className="mx-auto max-w-xl px-4 py-12">
